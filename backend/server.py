@@ -1,4 +1,5 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi.responses import FileResponse
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -51,6 +52,19 @@ async def create_status_check(input: StatusCheckCreate):
 async def get_status_checks():
     status_checks = await db.status_checks.find().to_list(1000)
     return [StatusCheck(**status_check) for status_check in status_checks]
+
+
+@api_router.get("/download/skydash-android")
+async def download_android_source():
+    """Serve the Android Studio WebView source ZIP for skydashindo.com wrapper."""
+    zip_path = ROOT_DIR / "downloads" / "SkyDashWebView.zip"
+    if not zip_path.exists():
+        raise HTTPException(status_code=404, detail="Source bundle not available")
+    return FileResponse(
+        path=str(zip_path),
+        media_type="application/zip",
+        filename="SkyDashWebView.zip",
+    )
 
 # Include the router in the main app
 app.include_router(api_router)

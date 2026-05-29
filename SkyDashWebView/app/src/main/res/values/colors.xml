@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="skydash_bg">#0b1437</color>
+    <color name="skydash_bg_dark">#070d24</color>
+    <color name="skydash_accent">#FFD166</color>
+    <color name="skydash_text">#FFFFFF</color>
+    <color name="skydash_text_muted">#A8B0CC</color>
+</resources>

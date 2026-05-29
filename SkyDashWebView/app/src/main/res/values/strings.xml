@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sky Dash</string>
+    <string name="offline_title">Tidak ada koneksi</string>
+    <string name="offline_message">Periksa koneksi internet Anda lalu coba lagi.</string>
+    <string name="offline_retry">Coba Lagi</string>
+</resources>
