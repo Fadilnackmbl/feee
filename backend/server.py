@@ -66,6 +66,19 @@ async def download_android_source():
         filename="SkyDashWebView.zip",
     )
 
+
+@api_router.get("/download/skydash-web")
+async def download_web_source():
+    """Serve the static web source ZIP ready to upload to aaPanel hosting."""
+    zip_path = ROOT_DIR / "downloads" / "SkyDashWeb.zip"
+    if not zip_path.exists():
+        raise HTTPException(status_code=404, detail="Web bundle not available")
+    return FileResponse(
+        path=str(zip_path),
+        media_type="application/zip",
+        filename="SkyDashWeb.zip",
+    )
+
 # Include the router in the main app
 app.include_router(api_router)
 
