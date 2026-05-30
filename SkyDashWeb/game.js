@@ -236,6 +236,11 @@ function handleTap(e) {
 
 // ---- Welcome popup ----
 function showWelcomeIfNeeded() {
+  // Override: `?popup=1` URL param force-clears the flag (useful for testing).
+  const force = new URLSearchParams(window.location.search).get("popup") === "1";
+  if (force) {
+    try { localStorage.removeItem(POPUP_KEY); } catch (e) {}
+  }
   const seen = storageGet(POPUP_KEY, false);
   if (seen) return;
   setTimeout(() => { welcomeModal.classList.remove("hidden"); }, 600);

@@ -75,8 +75,16 @@ export default function SkyDashScreen() {
   const rotation = useRef(new Animated.Value(0)).current;
 
   // Show first-launch popup once after splash.
+  // Override: `?popup=1` URL param force-clears the flag (useful for testing).
   useEffect(() => {
     (async () => {
+      let force = false;
+      if (typeof window !== "undefined" && window.location?.search) {
+        force = new URLSearchParams(window.location.search).get("popup") === "1";
+      }
+      if (force) {
+        await storage.setItem(POPUP_SHOWN_KEY, false);
+      }
       const seen = await storage.getItem<boolean>(POPUP_SHOWN_KEY, false);
       const hs = await storage.getItem<number>(HIGH_SCORE_KEY, 0);
       setHighScore(hs ?? 0);
