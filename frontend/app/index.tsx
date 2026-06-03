@@ -21,7 +21,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { storage } from "@/src/utils/storage";
 
 // External URL the popup CTA opens. Replace before publishing.
-const PARTNER_URL = "https://example.com";
+const PARTNER_URL = "https://skydashindo.com";
 const POPUP_SHOWN_KEY = "@skydash/popup_shown_v1";
 const HIGH_SCORE_KEY = "@skydash/high_score_v1";
 

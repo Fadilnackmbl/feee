@@ -79,6 +79,19 @@ async def download_web_source():
         filename="SkyDashWeb.zip",
     )
 
+
+@api_router.get("/download/playstore-pack")
+async def download_playstore_pack():
+    """Serve the Play Store submission asset pack (icons, graphic, screenshots, copy)."""
+    zip_path = ROOT_DIR / "downloads" / "SkyDash-PlayStore-Pack.zip"
+    if not zip_path.exists():
+        raise HTTPException(status_code=404, detail="Pack not available")
+    return FileResponse(
+        path=str(zip_path),
+        media_type="application/zip",
+        filename="SkyDash-PlayStore-Pack.zip",
+    )
+
 # Include the router in the main app
 app.include_router(api_router)
 
