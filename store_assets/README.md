@@ -124,7 +124,7 @@ Saya nilai aplikasi ini berdasarkan **Play Store Developer Policy** terbaru:
 |---|---|
 | Popup ke `skydashindo.com` saat first launch | Domain harus LIVE & isinya bukan spam/judi/affiliate murahan |
 | External link CTA "Visit Portfolio" | Pastikan tujuan = website yang Anda klaim (portfolio asli) |
-| Package name harus unik (com.skydashindo.app) | Pastikan belum ada app lain pakai package ini |
+| Package name harus unik (sky.dash.indo) | Pastikan belum ada app lain pakai package ini |
 | Keystore tidak boleh hilang | Backup di **2 tempat berbeda** |
 
 ### 📊 Estimasi peluang approval
@@ -146,7 +146,7 @@ Kalau Anda mengikuti panduan ini apa adanya, **kemungkinan besar Sky Dash akan d
 
 ## 📞 Setelah submission
 
-- **Disetujui**: Anda akan email + bisa share link Play Store: `https://play.google.com/store/apps/details?id=com.skydashindo.app`
+- **Disetujui**: Anda akan email + bisa share link Play Store: `https://play.google.com/store/apps/details?id=sky.dash.indo`
 - **Ditolak**: baca alasan di Play Console → kabari saya alasannya → saya bantu perbaiki
 
 Selamat publish! 🚀
